@@ -1,327 +1,377 @@
+<div align="center">
 
-# 💻 DIO | Git and GitHub
+# 💻 DIO | Git & GitHub
 
-Repository created to store all the knowledge acquired during the Git and GitHub course from [Digital Innovation One (DIO)](https://dio.me/).
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+![Markdown](https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white)
 
-## 📖 Documentation
+Repository created during the **Git and GitHub: First Steps and Environment Setup** course by [Digital Innovation One (DIO)](https://dio.me/).
 
-- [Documentation of Git](https://git-scm.com/docs/git).
-- [Documentation of GitHub](https://docs.github.com/pt).
+**Jump to:** [🇺🇸 English](#-english) · [🇧🇷 Português](#-português)
 
-## 📝 Summary of the Course Lessons
+</div>
 
-|Lesson Title | Brief
-|-----------|---------|
-|Creating and cloning repositories | Key commands to get a Git repository on your machine|
-|Saving changes to the local repository | Essential commands for saving changes using Git|
-|Undoing changes in your local repository | Commands to undo changes using Git|
-|Pushing and pulling changes with the remote repository | Exchange of information between local and remote repositories|
-|Working with Branches – Creating, Merging, Deleting, and Handling Conflicts| The title speaks for itself.|
-|Working with Branches – Useful day-to-day commands | Other commands available in Git|
+---
 
+# 🇺🇸 English
 
-# Creating and Cloning Repositories (Lesson 1)
+## Documentation
+- [Git Docs](https://git-scm.com/docs/git)
+- [GitHub Docs](https://docs.github.com/en)
 
-**There are two ways to get a Git repository on your machine:**
+## Course Lessons
 
-- Transforming a standard directory that is not under version control into a Git repository;
+| # | Lesson | Summary |
+|---|--------|---------|
+| 1 | Creating and Cloning Repositories | Initialize or clone a Git repository |
+| 2 | Saving Changes to the Local Repository | Stage and commit your changes |
+| 3 | Undoing Changes in the Local Repository | Revert, reset, and restore your work |
+| 4 | Pushing and Pulling from the Remote Repository | Sync between local and remote |
+| 5 | Branches — Creating, Merging, and Handling Conflicts | Parallel development and conflict resolution |
+| 6 | Branches — Useful Day-to-Day Commands | `fetch`, `diff`, `stash`, and more |
 
-- Cloning an existing Git repository.
+---
 
-### First option – Create a directory that will be turned into a Git repository.
+### Lesson 1 — Creating and Cloning Repositories
 
-To do this, we first create a folder using the command below in the Git Bash terminal.
-
-```
-mkdir folder-name
-```
-
-After that, enter the created folder using the command:
-
-```
-cd folder-name/
-```
-To turn the created directory into a local repository, we use the command:
-
-```
+**Option 1 — Initialize a new repository:**
+```bash
+mkdir folder-name && cd folder-name/
 git init
+git remote add origin https://github.com/your-username/your-repo.git
 ```
-Next, create a repository with a README.md on GitHub, click the green "<> Code" button, and copy the HTTPS URL that appears on your screen.
 
-With the URL copied, return to the Git Bash terminal and use the following command to connect your newly created local repository to a remote repository on GitHub:
+**Option 2 — Clone an existing repository:**
+```bash
+git clone https://github.com/username/repo.git
 
+# Clone into a custom-named folder:
+git clone https://github.com/username/repo.git custom-name
 ```
-git remote add origin https-url-of-repository-on-github
-```
 
-### Second option – clone an existing repository to your machine.
+> 💡 Cloning automatically sets up the `origin` remote — no need to run `git remote add` separately.
 
-In the selected public repository, click the green "<> Code" button and then copy the HTTPS URL that appears.
+---
 
-Next, open the folder that will receive the cloned repository using Git Bash and type the following command:
+### Lesson 2 — Saving Changes to the Local Repository
 
+The Git workflow moves files through three states:
 ```
-git clone https-url-of-the-chosen-repository
+Working Directory  →  Staging Area  →  Repository
+     (edited)           (git add)       (git commit)
 ```
-* If you want the cloned repository folder to have a different name, simply type your preferred name after the HTTPS URL, as shown in the example below:
 
-```
-git clone https-url-of-the-chosen-repository creative_name
+```bash
+git status                          # Check the state of your files
+git add README.md                   # Stage a specific file
+git add .                           # Stage all modified files
+git commit -m "description"         # Save staged changes
+git log                             # View commit history
 ```
-
-# Saving changes to the local repository (Lesson 2)
-
-After turning a directory into a local repository, you can now add files to that repository and version-control it using Git.
 
-A good example for understanding how this version control works is the README.md file, which can be created in your repository with the following command:
-
-```
-touch README.md
+> ⚠️ Git does not track empty directories. Add a `.gitkeep` file inside them.  
+> 🔒 Keep sensitive files (like `.env`) out of commits by adding them to `.gitignore`:
+```bash
+echo .env >> .gitignore
 ```
 
-Now that the file has been created, you can customize it however you like. Consult the [GitHub documentation](https://docs.github.com/pt/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github) to learn how to write a good README using Markdown, and use tools like [readme.so](https://readme.so/) to preview your work. Once finished, open your .md file in a text editor and paste your Markdown code into it. That’s it! It’s that simple, you’ve created your README and can start version-controlling it.
+---
 
-Use the command below to view the status of your working tree and the files being managed in your repository.
-
-```
-git status
-```
-With the README.md ready, we can move it to the staging area, where the file waits to be committed. To do this, we use the command:
+### Lesson 3 — Undoing Changes in the Local Repository
 
+```bash
+rm -rf .git                              # Remove Git from a folder (use with caution!)
+git restore README.md                    # Discard unsaved changes to a file
+git commit --amend -m "new message"      # Edit the last commit message
+git reflog                               # View full history, including deleted commits
+git reset <file>                         # Unstage a file
+git restore --staged <file>              # Alternative to unstage a file
 ```
-git add README.md
-```
-
-- If you have more than one modified file and want to add all changes to the staging area at once, do not run the command with each individual filename. Use the command below to add everything in a single step:
 
-```
-git add .
-```
-In the staging area, the files haven't been saved yet! They are waiting to be saved in a commit. To do this, we use the command:
+**Reverting to a previous commit — choose your mode:**
 
-```
-git commit -m "message briefly describing the changes made"
-```
+| Command | What happens |
+|---------|-------------|
+| `git reset --soft <hash>` | Undoes commit, keeps changes **staged** |
+| `git reset --mixed <hash>` | Undoes commit, keeps changes in **working directory** (default) |
+| `git reset --hard <hash>` | Undoes commit and **permanently deletes** all subsequent changes |
 
-You can access your commit history using the command below:
+> ⚠️ `--hard` is irreversible. Always double-check the commit hash before running it.
 
-```
-git log
-```
+---
 
-- Git does not recognize empty directories in your repository.
-Add a .gitkeep file to these directories so that they are recognized by Git!
-- Not all files in your project need to be saved in a commit. To prevent them from being saved, add their names to the .gitignore file.
+### Lesson 4 — Pushing and Pulling from the Remote Repository
 
-```
-echo .env > .gitignore
+```bash
+git push -u origin main    # Send commits to GitHub (-u sets the default upstream)
+git pull                   # Download and merge remote changes
 ```
 
-# Undoing changes in your local repository (Lesson 3)
+> 💡 **Pro tip:** Press `.` while browsing any repository on GitHub to open a VS Code-like editor directly in your browser.
 
-In day-to-day work, we might accidentally initialize a Git repository in the wrong folder or include an unwanted message or file in a commit.
+---
 
-So, before pushing the changes to the remote repository, we can go back and undo some changes in our project!
+### Lesson 5 — Branches: Creating, Merging, and Handling Conflicts
 
-If you initialize a Git repository in the wrong directory, you can delete the `.git` file from that folder directly within Git Bash. Just run this command while inside the folder in question (the one that accidentally became a repository).
-
+A branch is an independent line of development — a parallel copy of your project.
 ```
-rm -rf .git
+main:     A --- B --- C
+                       \
+feature:                D --- E
 ```
-However, if you accidentally delete the content of your README and save the empty file, you can use this command to restore it.
 
-```
-git restore README.md
+```bash
+git checkout -b branch-name    # Create and switch to a new branch
+git checkout main              # Switch back to main
+git branch                     # List all branches
+git merge branch-name          # Merge a branch into the current one
+git branch -d branch-name      # Delete a branch after merging
 ```
-
-- Important: ensure that, when executing this command, you do not wish to save any of the changes made previously.
-
-If you want to change the message of your last commit, use this command:
 
+**Resolving merge conflicts:**
+1. Run `git pull` to trigger conflict markers in the affected files.
+2. Open the file and edit the conflict zone:
 ```
-git commit --amend -m "new commit message"
-```
-
-Now, imagine you don't just want to modify the last commit, but rather undo it, reverting the project to a previous commit. To do this, we have three options for the `git reset` command:
-
-### Git reset --soft
-
-- First, use the `git log` command to access the commit history. Next, identify the commit you want the project to revert to and copy its hash code.
-
-- After that, use the command below to restore the project:
-
+<<<<<<< HEAD
+Your local version
+=======
+Remote version
+>>>>>>> origin/main
 ```
-git reset --soft *commit-hash-code*
+3. Keep the correct version, remove the markers, then:
+```bash
+git add . && git commit -m "resolved merge conflict" && git push origin main
 ```
-
-- Once this is done, all files saved in commits subsequent to the selected commit are redirected to the staging area, awaiting a save via a new commit. You can see this by using the `git status` command in your Git Bash terminal.
 
-### Git reset --mixed
+---
 
-- `git reset --mixed` is the default behavior of the `git reset` command, so you do not need to add the `--mixed` flag, as the `git reset` command alone is sufficient to perform a mixed reset.
+### Lesson 6 — Branches: Useful Day-to-Day Commands
 
-- Using the command below, Git takes all files added in commits subsequent to the one specified by the hash code and adds them to your working tree, labeling them as "Untracked Files"—files that Git does not yet recognize and that need to be added to the staging area:
+```bash
+git fetch origin main          # Download remote changes WITHOUT merging
+git diff main origin/main      # Compare local and remote branches
+git merge origin/main          # Merge remote changes after fetching
 
+# Clone only a specific branch:
+git clone <url> --branch branch-name --single-branch
 ```
-git reset --mixed *commit-hash-code*
-```
-
-- Now, to save the files created after the specified commit, you must first add them to the staging area using the command below:
 
+**Stashing uncommitted changes temporarily:**
+```bash
+git stash          # Save current changes and clean the working directory
+git stash list     # List all stashed entries
+git stash pop      # Restore the latest stash and remove it from the list
+git stash apply    # Restore the latest stash but keep it in the list
 ```
-git add .
-```
-
-- Next, use the command below to commit all changes made:
 
-```
-git commit -m "message-that-best-describes-your-changes"
-```
+---
 
-### Git reset --hard
+### ⚡ Quick Command Reference
 
-- Finally, there is the `--hard` option, which reverts the entire project to the commit specified by the hash code, permanently deleting all subsequently saved files.
+| Command | Description |
+|---------|-------------|
+| `git init` | Initialize a repository |
+| `git clone <url>` | Clone a remote repository |
+| `git status` | Check file states |
+| `git add .` | Stage all changes |
+| `git commit -m "msg"` | Commit staged changes |
+| `git log` / `git reflog` | View commit history |
+| `git push -u origin main` | Push commits to GitHub |
+| `git pull` | Fetch + merge remote changes |
+| `git fetch origin main` | Fetch without merging |
+| `git checkout -b <name>` | Create and switch branch |
+| `git merge <branch>` | Merge a branch |
+| `git branch -d <name>` | Delete a branch |
+| `git stash` / `git stash pop` | Stash and restore changes |
+| `git reset --hard <hash>` | Hard reset to a commit |
+| `git restore <file>` | Discard file changes |
 
-- To do this, use the command below:
+---
+---
 
-```
-git reset --hard *commit-hash-code*
-```
+# 🇧🇷 Português
 
-**Important**: Use the correct command depending on the change you wish to make to the project! Pay attention to the available options and use the one that best suits your needs!
+## Documentação
+- [Documentação do Git](https://git-scm.com/docs/git)
+- [Documentação do GitHub](https://docs.github.com/pt)
 
+## Aulas do Curso
 
-If you use the `git log` command, you will have access to your project's valid commits (deleted commits will not be visible!). To access a more detailed history of the changes made to the project, use the following command:
+| # | Aula | Resumo |
+|---|------|--------|
+| 1 | Criando e Clonando Repositórios | Inicializar ou clonar um repositório Git |
+| 2 | Salvando Alterações no Repositório Local | Adicionar ao stage e fazer commits |
+| 3 | Desfazendo Alterações no Repositório Local | Reverter, resetar e restaurar seu trabalho |
+| 4 | Enviando e Baixando Alterações com o Repositório Remoto | Sincronizar local e remoto |
+| 5 | Branches — Criando, Mesclando e Resolvendo Conflitos | Desenvolvimento paralelo e resolução de conflitos |
+| 6 | Branches — Comandos Úteis do Dia a Dia | `fetch`, `diff`, `stash` e mais |
 
-```
-git reflog
-```
+---
 
-If you want to remove files from your staging area, you can use the command:
+### Aula 1 — Criando e Clonando Repositórios
 
-```
-git reset *file-name*
+**Opção 1 — Inicializar um novo repositório:**
+```bash
+mkdir nome-da-pasta && cd nome-da-pasta/
+git init
+git remote add origin https://github.com/seu-usuario/seu-repositorio.git
 ```
 
-Or this command:
+**Opção 2 — Clonar um repositório existente:**
+```bash
+git clone https://github.com/usuario/repositorio.git
 
+# Clonar em uma pasta com nome personalizado:
+git clone https://github.com/usuario/repositorio.git nome-personalizado
 ```
-git restore --staged *file-name*
-```
-
 
-# Pushing and pulling changes with the remote repository (Lesson 4)
+> 💡 Ao clonar, o Git já configura o `origin` automaticamente — não é necessário rodar `git remote add` separadamente.
 
-In this part of the course, we learn how to push changes from our local repository to the remote repository, as well as how to modify files in the remote repository and pull those changes down locally.
+---
 
-After connecting your local project to a remote repository (use the command `git remote add origin *repository-https-address*`) and committing all local changes, use the following command to push all changes made to the project to the remote repository on GitHub:
+### Aula 2 — Salvando Alterações no Repositório Local
 
+O fluxo do Git move arquivos por três estados:
 ```
-git push -u origin main
+Diretório de Trabalho  →  Área de Staging  →  Repositório
+       (editado)              (git add)          (git commit)
 ```
 
-- You can modify your files directly in the remote GitHub repository and commit those changes on the platform. Use the `edit file` button—marked with a pencil icon—located in the top-right corner of the file preview within the repository.
+```bash
+git status                          # Verifica o estado dos arquivos
+git add README.md                   # Adiciona um arquivo específico ao stage
+git add .                           # Adiciona todos os arquivos modificados
+git commit -m "descrição"           # Salva as alterações staged
+git log                             # Visualiza o histórico de commits
+```
 
-- Additionally, there is another way to edit your project directly on GitHub. Log in to your account on the platform and navigate to the repository containing the project you wish to modify. Then, press the `.` key on your keyboard; the site will switch to a layout identical to Visual Studio Code, allowing you to make changes to your project directly within the GitHub platform.
+> ⚠️ O Git não rastreia diretórios vazios. Adicione um arquivo `.gitkeep` dentro deles.  
+> 🔒 Mantenha arquivos sensíveis (como `.env`) fora dos commits adicionando-os ao `.gitignore`:
+```bash
+echo .env >> .gitignore
+```
 
-Finally, if you want to download the changes made in the repository (via the GitHub interface) to your local repository, use the command below:
+---
 
-```
-git pull
+### Aula 3 — Desfazendo Alterações no Repositório Local
+
+```bash
+rm -rf .git                              # Remove o Git de uma pasta (use com cuidado!)
+git restore README.md                    # Descarta alterações não salvas em um arquivo
+git commit --amend -m "nova mensagem"    # Edita a mensagem do último commit
+git reflog                               # Histórico completo, incluindo commits deletados
+git reset <arquivo>                      # Remove um arquivo do staging
+git restore --staged <arquivo>           # Alternativa para remover do staging
 ```
 
-# Working with Branches – Creating, Merging, Deleting, and Handling Conflicts (Lesson 5)
+**Revertendo para um commit anterior — escolha o modo:**
 
-Simply put, a branch is a fork of your project.
+| Comando | O que acontece |
+|---------|----------------|
+| `git reset --soft <hash>` | Desfaz o commit, mantém alterações **no stage** |
+| `git reset --mixed <hash>` | Desfaz o commit, mantém alterações no **diretório de trabalho** (padrão) |
+| `git reset --hard <hash>` | Desfaz o commit e **deleta permanentemente** todas as alterações subsequentes |
 
-- It is a movable pointer to a commit in the repository's history.
-- When you create a new branch from an existing one, the new branch starts by pointing to the same commit as the branch you were on when it was created.
+> ⚠️ `--hard` é irreversível. Sempre verifique o hash do commit antes de executar.
 
-Imagine you want to add a new feature to your project but aren't sure if it will work. You create a new branch—essentially a parallel universe of your project—and test the new feature independently, without affecting the main branch or the current state of your project!
+---
 
-To create a new branch in your project, use the command:
+### Aula 4 — Enviando e Baixando Alterações com o Repositório Remoto
 
-```
-git checkout -b *branch-name*
+```bash
+git push -u origin main    # Envia commits para o GitHub (-u define o upstream padrão)
+git pull                   # Baixa e mescla as alterações remotas
 ```
 
-At the moment the branch is created, it points to the same commit as the branch it originated from (if it was the first time you created a branch in your project, it will likely point to the latest commit on the main branch).
+> 💡 **Dica:** Pressione `.` enquanto navega em qualquer repositório no GitHub para abrir um editor idêntico ao VS Code direto no navegador.
 
-Create a new commit on your new branch, and you will see that your new branch now points to this new commit, while the `main` branch continues to point to the same commit it was pointing to previously.
+---
 
-You can see this again by using the `git log` command in your Git Bash.
+### Aula 5 — Branches: Criando, Mesclando e Resolvendo Conflitos
 
-To return to your project's main branch, use the command below:
-
+Uma branch é uma linha de desenvolvimento independente — uma cópia paralela do seu projeto.
 ```
-git checkout main
+main:     A --- B --- C
+                       \
+feature:                D --- E
 ```
-
-If you want the changes made in the new branch to be saved to your main branch, you will need to merge them. To do this, use this command while on your main branch:
 
+```bash
+git checkout -b nome-da-branch    # Cria e acessa uma nova branch
+git checkout main                 # Volta para a main
+git branch                        # Lista todas as branches
+git merge nome-da-branch          # Mescla uma branch na atual
+git branch -d nome-da-branch      # Deleta uma branch após o merge
 ```
-git merge *branch-name*
-```
-
-After pushing all changes made in your new branch to the main branch, you can delete your new branch (now empty) with the following command:
 
+**Resolvendo conflitos de merge:**
+1. Execute `git pull` para acionar os marcadores de conflito nos arquivos afetados.
+2. Abra o arquivo e edite a zona de conflito:
 ```
-git branch -d *branch-name*
-```
-
-- Use the `git branch` command to access all the branches in your project!
-
-If you are modifying a project locally while a colleague pushes changes to the remote repository, conflicts will arise when you attempt to run `git push origin main`. To resolve this, run `git pull` on your Git Bash, open your local project, and choose which version you want to send to the remote repository. Once you have decided, delete the other version and use the commands `git add .` and `git commit -m ""` to save these changes. Finally, push the changes to the remote repository using the command `git push origin main`.
-
-
-# Working with Branches – Useful day-to-day commands (Lesson 6)
-
-In the conflict scenario seen earlier, we used the `git pull` command to trigger a merge conflict, allowing us to subsequently choose the best option and save it to the remote repository. This command is simply a combination of `git fetch` (which downloads the changes) and `git merge` (which merges those changes).
-
-- To download changes made in the remote repository to your local repository without merging them into your local main branch, use the command:
-
+<<<<<<< HEAD
+Sua versão local
+=======
+Versão remota
+>>>>>>> origin/main
 ```
-git fetch origin main
+3. Mantenha a versão correta, remova os marcadores e então:
+```bash
+git add . && git commit -m "conflito de merge resolvido" && git push origin main
 ```
 
-- To compare your local main branch with the main branch of your remote repository, use the following command.
+---
 
-```
-git diff main origin/main
-```
+### Aula 6 — Branches: Comandos Úteis do Dia a Dia
 
-- And finally, if you want to bring the changes from the remote `main` branch into your local `main` branch, use the following command:
+```bash
+git fetch origin main          # Baixa alterações remotas SEM mesclar
+git diff main origin/main      # Compara branch local e remota
+git merge origin/main          # Mescla as alterações remotas após o fetch
 
+# Clonar apenas uma branch específica:
+git clone <url> --branch nome-da-branch --single-branch
 ```
-git merge origin/main
-```
-
-If you are working with a repository that has many branches and, for some reason, want to clone only a specific branch to your local repository, use the command below:
 
+**Guardando alterações temporariamente com stash:**
+```bash
+git stash          # Salva as alterações atuais e limpa o diretório de trabalho
+git stash list     # Lista todas as entradas do stash
+git stash pop      # Restaura o stash mais recente e o remove da lista
+git stash apply    # Restaura o stash mais recente, mas o mantém na lista
 ```
-git clone *repository-https-address* --branch *branch-name* --single-branch
-```
 
-If you are working on a branch and need to create another branch from it, but do not want your previous changes carried over to the new branch, you can temporarily stash the changes made in the parent branch so that the child branch does not inherit them. Use the command below to stash the modifications:
+---
 
-```
-git stash
-```
+### ⚡ Referência Rápida de Comandos
 
-To access the changes stashed in your branch, use the command:
+| Comando | Descrição |
+|---------|-----------|
+| `git init` | Inicializa um repositório |
+| `git clone <url>` | Clona um repositório remoto |
+| `git status` | Verifica o estado dos arquivos |
+| `git add .` | Adiciona todas as alterações ao stage |
+| `git commit -m "msg"` | Faz commit das alterações staged |
+| `git log` / `git reflog` | Visualiza o histórico de commits |
+| `git push -u origin main` | Envia commits para o GitHub |
+| `git pull` | Baixa e mescla alterações remotas |
+| `git fetch origin main` | Baixa sem mesclar |
+| `git checkout -b <nome>` | Cria e acessa uma branch |
+| `git merge <branch>` | Mescla uma branch |
+| `git branch -d <nome>` | Deleta uma branch |
+| `git stash` / `git stash pop` | Guarda e restaura alterações |
+| `git reset --hard <hash>` | Reset total para um commit |
+| `git restore <arquivo>` | Descarta alterações em um arquivo |
 
-```
-git stash list
-```
+---
 
-Suppose you have finished working on the child branch and returned to the parent branch to complete your work. You have two options for retrieving the stashed changes. The first option restores the stashed changes and removes that entry from the `git stash list`. If this is your intention, use the command below:
+<div align="center">
 
-```
-git stash pop
-```
+## 🏆 Certificado de Conclusão
 
-However, if this change recurs during your work, you can bring it back and keep it in your list of archived changes using the command:
+![DIO Certificate](CursoGitEGitHub.pdf)
 
-```
-git stash apply
-```
+**Rafael Arão Queiroz** — *Git e GitHub: Primeiros Passos e Configuração do Ambiente*  
+Concluído em 28 de Junho de 2026 · Digital Innovation One (DIO)
+
+</div>
